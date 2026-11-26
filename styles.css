@@ -427,6 +427,10 @@ li {
   margin: 0;
 }
 
+.manuscript-list .pub-img img {
+  object-fit: contain;
+}
+
 .pub-item {
   display: flex;
 	align-items: center;
