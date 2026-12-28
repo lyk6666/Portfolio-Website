@@ -62,11 +62,8 @@
       </div>
 
       <section id="news">
-        <div class="section-head">
-          <h2>News</h2>
-          <button aria-controls="archive" aria-expanded="false" data-expanded-label="Less news" hidden>All news</button>
-        </div>
-        <ul class="timeline">
+        <h2 id="news-heading">News</h2>
+        <ul class="timeline" tabindex="0" aria-labelledby="news-heading">
           <li>
             <time datetime="2026-12-28">28 Dec 2026</time>
             <p>A*STAR ARTC confirmed my Research Assistant internship for <span class="period">Jan–Apr 2027</span>.</p>
@@ -79,8 +76,6 @@
             <time datetime="2026-10-28">28 Oct 2026</time>
             <p>Visual Informatics accepted DFCollection for publication in 2027.</p>
           </li>
-        </ul>
-        <ul class="timeline" id="archive">
           <li>
             <time datetime="2026-09-09">9 Sep 2026</time>
             <p>Led the GradRoute Agent team to the SimplifyNext Agentic AI Hackathon semifinals.</p>
@@ -284,119 +279,102 @@
       <!-- Internship -->
       <section id="internship" class="section">
         <h2>Internship &amp; Programs</h2>
-        <div class="item intern-item">
-          <div class="intern-content">
-            <h3>A*STAR Advanced Remanufacturing and Technology Centre (ARTC) &mdash; Research Assistant (Part-time)</h3>
-            <p class="item-meta">Jan 2027 &ndash; Apr 2027</p>
-            <ul>
-              <li>The internship will focus on image data management and processing pipelines under the supervision of Dr. Zhang Yuzhe.</li>
-              <li>Planned work includes integrating LLM-assisted natural-language querying and analytics for efficient data retrieval, exploration, and research analysis.</li>
-              <li>I will build supporting software systems for image-data processing and research workflows.</li>
-            </ul>
-          </div>
-          <div class="intern-logo-slot">
-            <img class="intern-img intern-img-wide" src="assets/ARTC.png" alt="A*STAR Advanced Remanufacturing and Technology Centre logo">
-          </div>
-        </div>
+        <details class="item intern-item" name="program">
+          <summary>
+            <h3>Advanced Remanufacturing and Technology Centre (A*STAR ARTC) &mdash; Research Assistant (Part-time)</h3>
+            <span class="item-meta">Jan 2027 &ndash; Apr 2027</span>
+            <img class="intern-img intern-img-wide" src="assets/ARTC.png" alt="">
+          </summary>
+          <ul>
+            <li>The internship will focus on image data management and processing pipelines under the supervision of Dr. Zhang Yuzhe.</li>
+            <li>Planned work includes integrating LLM-assisted natural-language querying and analytics for efficient data retrieval, exploration, and research analysis.</li>
+            <li>I will build supporting software systems for image-data processing and research workflows.</li>
+          </ul>
+        </details>
 
-        <div class="item intern-item">
-          <div class="intern-content">
-            <h3>Fudan University &mdash; Xiyuan Project (FDUROP / FYP)</h3>
-            <p class="item-meta">26 Apr 2026 &ndash; Present</p>
-            <ul>
-              <li>Conducting collaborative research under the supervision of Prof. Yong Wang and Prof. Ye Guangnan, focusing on intelligent alpha factor generation and refinement.</li>
-              <li>Developing FactorTriad, a visual analytics system for interpretable exploration and refinement of alpha factor pools through structural, semantic, and behavioral perspectives.</li>
-              <li>Developing reinforcement-learning-based factor generation through structure-aware formula editing and interactive trajectory analysis.</li>
-              <li>Contributing to UniStock, a unified quantitative stock-selection framework combining time-series pretraining with dynamic hypergraph-based spatio-temporal modeling to support flexible prediction horizons and dynamic stock pools.</li>
-            </ul>
-          </div>
-          <div class="intern-logo-slot">
-            <img class="intern-img" src="assets/FudanUniversity.png" alt="Fudan University logo">
-          </div>
-        </div>
+        <details class="item intern-item" name="program">
+          <summary>
+            <h3>Fudan University (FDU) &mdash; Xiyuan Project (FDUROP / FYP)</h3>
+            <span class="item-meta">26 Apr 2026 &ndash; Present</span>
+            <img class="intern-img" src="assets/FudanUniversity.png" alt="">
+          </summary>
+          <ul>
+            <li>Conducting collaborative research under the supervision of Prof. Yong Wang and Prof. Ye Guangnan, focusing on intelligent alpha factor generation and refinement.</li>
+            <li>Developing FactorTriad, a visual analytics system for interpretable exploration and refinement of alpha factor pools through structural, semantic, and behavioral perspectives.</li>
+            <li>Developing reinforcement-learning-based factor generation through structure-aware formula editing and interactive trajectory analysis.</li>
+            <li>Contributing to UniStock, a unified quantitative stock-selection framework combining time-series pretraining with dynamic hypergraph-based spatio-temporal modeling to support flexible prediction horizons and dynamic stock pools.</li>
+          </ul>
+        </details>
 
-        <div class="item intern-item">
-          <div class="intern-content">
-            <h3>The Hong Kong University of Science and Technology &mdash; Summer Research Program</h3>
-            <p class="item-meta">Jun 2026 &ndash; Aug 2026</p>
-            <ul>
-              <li>Completed an eight-week summer research program under the supervision of Prof. Raymond Chi-Wing Wong.</li>
-              <li>Studied Riemannian spaces and graph-based representations of curved manifolds for shortest-path computation and simulation.</li>
-              <li>Implemented and benchmarked Dijkstra, ALT, Contraction Hierarchies, Hub Labeling, and H2H, comparing preprocessing cost, query performance, memory usage, and search-space expansion.</li>
-              <li>Developed an offline schema-tree compression workflow for 11 datasets, reducing prompt-token usage while preserving query-relevant structure for natural-language querying of NoSQL databases.</li>
-              <li>Continuing collaborative research on benchmark design, query accuracy, and evaluation of improved natural-language querying approaches for NoSQL databases.</li>
-            </ul>
-          </div>
-          <div class="intern-logo-slot">
-            <img class="intern-img intern-img-wide" src="assets/HKUST.png" alt="The Hong Kong University of Science and Technology logo">
-          </div>
-        </div>
+        <details class="item intern-item" name="program">
+          <summary>
+            <h3>The Hong Kong University of Science and Technology (HKUST) &mdash; Summer Research Program (SURP)</h3>
+            <span class="item-meta">Jun 2026 &ndash; Aug 2026</span>
+            <img class="intern-img intern-img-wide" src="assets/HKUST.png" alt="">
+          </summary>
+          <ul>
+            <li>Completed an eight-week summer research program under the supervision of Prof. Raymond Chi-Wing Wong.</li>
+            <li>Studied Riemannian spaces and graph-based representations of curved manifolds for shortest-path computation and simulation.</li>
+            <li>Implemented and benchmarked Dijkstra, ALT, Contraction Hierarchies, Hub Labeling, and H2H, comparing preprocessing cost, query performance, memory usage, and search-space expansion.</li>
+            <li>Developed an offline schema-tree compression workflow for 11 datasets, reducing prompt-token usage while preserving query-relevant structure for natural-language querying of NoSQL databases.</li>
+            <li>Continuing collaborative research on benchmark design, query accuracy, and evaluation of improved natural-language querying approaches for NoSQL databases.</li>
+          </ul>
+        </details>
 
-        <div class="item intern-item">
-          <div class="intern-content">
-            <h3>Nanyang Technological University &mdash; URECA (2nd)</h3>
-            <p class="item-meta">Aug 2025 &ndash; Jun 2026</p>
-            <ul>
-              <li>Conducted two research projects under the supervision of Prof. Yong Wang and research staff member Liang.</li>
-              <li>Contributed to EvoMaestro, an interpretable and steerable system for LLM-driven program evolution, accepted at ACM UIST 2026.</li>
-              <li>Contributed to FOX, a visual analytics system for exploring data-fact outliers, accepted at IEEE VIS 2026.</li>
-            </ul>
-          </div>
-          <div class="intern-logo-slot">
-            <img class="intern-img intern-img-wide" src="assets/NTU.webp" alt="Nanyang Technological University logo">
-          </div>
-        </div>
+        <details class="item intern-item" name="program">
+          <summary>
+            <h3>Nanyang Technological University (NTU) &mdash; URECA (2nd)</h3>
+            <span class="item-meta">Aug 2025 &ndash; Jun 2026</span>
+            <img class="intern-img intern-img-wide" src="assets/NTU.webp" alt="">
+          </summary>
+          <ul>
+            <li>Conducted two research projects under the supervision of Prof. Yong Wang and research staff member Liang.</li>
+            <li>Contributed to EvoMaestro, an interpretable and steerable system for LLM-driven program evolution, accepted at ACM UIST 2026.</li>
+            <li>Contributed to FOX, a visual analytics system for exploring data-fact outliers, accepted at IEEE VIS 2026.</li>
+          </ul>
+        </details>
 
-        <div class="item intern-item">
-
-          <div class="intern-content">
+        <details class="item intern-item" name="program">
+          <summary>
             <h3>Centricore (S) Pte. Ltd. – Junior Software Engineer</h3>
-            <p class="item-meta">21 July 2025 – 5 Dec 2025</p>
-            <ul>
-              <li>Worked on full-stack development using React, TypeScript, Node.js, and SQL Server.</li>
-              <li>Improved Azure authentication workflows and integrated public-key–based validation.</li>
-              <li>Built an automated email notification service using AWS SES.</li>
-              <li>Delivered a complete Blacklist & Whitelist report page, including UI, backend API, and SQL queries.</li>
-              <li>Supported feature migration across hospital Visitor Management Systems.</li>
-              <li>Debugged, enhanced, and maintained production-level code in a large enterprise system.</li>
-            </ul>
-          </div>
+            <span class="item-meta">21 July 2025 – 5 Dec 2025</span>
+            <img class="intern-img" src="assets/Centricore.jpg" alt="">
+          </summary>
+          <ul>
+            <li>Worked on full-stack development using React, TypeScript, Node.js, and SQL Server.</li>
+            <li>Improved Azure authentication workflows and integrated public-key–based validation.</li>
+            <li>Built an automated email notification service using AWS SES.</li>
+            <li>Delivered a complete Blacklist & Whitelist report page, including UI, backend API, and SQL queries.</li>
+            <li>Supported feature migration across hospital Visitor Management Systems.</li>
+            <li>Debugged, enhanced, and maintained production-level code in a large enterprise system.</li>
+          </ul>
+        </details>
 
-          <div class="intern-logo-slot">
-            <img class="intern-img" src="assets/Centricore.jpg" alt="Centricore logo">
-          </div>
+        <details class="item intern-item" name="program">
+          <summary>
+            <h3>The University of Tokyo (UTokyo) &mdash; Global Unit Courses (GUC)</h3>
+            <span class="item-meta">Jun 2025</span>
+            <img class="intern-img intern-img-wide" src="assets/UniversityOfTokyo.png" alt="">
+          </summary>
+          <ul>
+            <li>Completed an intensive course on cosmology and computational scientific analysis.</li>
+            <li>Served as team leader for a course project involving astronomical data exploration through programming and statistical methods.</li>
+            <li>Coordinated the team, presented the findings, and achieved a final grade of A.</li>
+          </ul>
+        </details>
 
-        </div>
-
-        <div class="item intern-item">
-          <div class="intern-content">
-            <h3>The University of Tokyo &mdash; Global Unit Courses (GUC)</h3>
-            <p class="item-meta">Jun 2025</p>
-            <ul>
-              <li>Completed an intensive course on cosmology and computational scientific analysis.</li>
-              <li>Served as team leader for a course project involving astronomical data exploration through programming and statistical methods.</li>
-              <li>Coordinated the team, presented the findings, and achieved a final grade of A.</li>
-            </ul>
-          </div>
-          <div class="intern-logo-slot">
-            <img class="intern-img intern-img-wide" src="assets/UniversityOfTokyo.png" alt="The University of Tokyo logo">
-          </div>
-        </div>
-
-        <div class="item intern-item">
-          <div class="intern-content">
-            <h3>Nanyang Technological University &mdash; URECA (1st)</h3>
-            <p class="item-meta">Aug 2024 &ndash; Jun 2025</p>
-            <ul>
-              <li>Participated in NTU's Undergraduate Research Experience on Campus (URECA), focusing on exploratory data analysis and visual analytics.</li>
-              <li>Proposed DFCollection, a data-fact collection approach for improving clustering and hierarchical exploration.</li>
-              <li>Contributed to the design and implementation of a scalable visual analytics system for structured data-fact exploration.</li>
-            </ul>
-          </div>
-          <div class="intern-logo-slot">
-            <img class="intern-img intern-img-wide" src="assets/NTU.webp" alt="Nanyang Technological University logo">
-          </div>
-        </div>
+        <details class="item intern-item" name="program">
+          <summary>
+            <h3>Nanyang Technological University (NTU) &mdash; URECA (1st)</h3>
+            <span class="item-meta">Aug 2024 &ndash; Jun 2025</span>
+            <img class="intern-img intern-img-wide" src="assets/NTU.webp" alt="">
+          </summary>
+          <ul>
+            <li>Participated in NTU's Undergraduate Research Experience on Campus (URECA), focusing on exploratory data analysis and visual analytics.</li>
+            <li>Proposed DFCollection, a data-fact collection approach for improving clustering and hierarchical exploration.</li>
+            <li>Contributed to the design and implementation of a scalable visual analytics system for structured data-fact exploration.</li>
+          </ul>
+        </details>
       </section>
 
       <!-- Projects -->

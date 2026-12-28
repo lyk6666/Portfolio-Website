@@ -23,7 +23,7 @@ document.addEventListener("keydown", event => {
   }
 });
 
-// Keep the biography and news archive readable even without JavaScript.
+// Keep the biography readable even without JavaScript.
 for (const button of document.querySelectorAll("[data-expanded-label]")) {
   const panel = document.getElementById(button.getAttribute("aria-controls"));
   const collapsedLabel = button.textContent;
@@ -34,6 +34,16 @@ for (const button of document.querySelectorAll("[data-expanded-label]")) {
     button.setAttribute("aria-expanded", String(!panel.hidden));
     button.textContent = panel.hidden ? collapsedLabel : button.dataset.expandedLabel;
     highlightSection();
+  });
+}
+
+// Closing a longer entry above the selected one can push its title behind the header.
+for (const program of document.querySelectorAll(".intern-item")) {
+  program.addEventListener("toggle", async () => {
+    if (!program.open) return;
+    const transitions = program.getAnimations({ subtree: true });
+    await Promise.allSettled(transitions.map(transition => transition.finished));
+    if (program.open) program.scrollIntoView({ block: "nearest" });
   });
 }
 
