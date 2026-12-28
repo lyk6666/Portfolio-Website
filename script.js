@@ -1,74 +1,64 @@
-// Smooth scrolling + active menu highlighting + mobile nav
+const menu = document.querySelector("#menu");
+const nav = document.querySelector("#nav");
+const links = [...nav.querySelectorAll("a")];
+const sections = links.map(link => document.querySelector(link.hash));
 
-document.addEventListener("DOMContentLoaded", () => {
-  const nav = document.querySelector(".top-nav");
-  const navLinks = document.querySelectorAll(".nav-links a[href^='#']");
-  const sections = document.querySelectorAll("main .section[id]");
-  const menuToggle = document.querySelector(".menu-toggle");
-  const navContainer = document.querySelector(".top-nav");
+function closeMenu() {
+  menu.setAttribute("aria-expanded", "false");
+}
 
-  // Update footer year
-  const yearEl = document.getElementById("year");
-  if (yearEl) {
-    yearEl.textContent = new Date().getFullYear();
-  }
+menu.addEventListener("click", () => {
+  const open = menu.getAttribute("aria-expanded") === "true";
+  menu.setAttribute("aria-expanded", String(!open));
+});
 
-  // Smooth scroll when clicking nav links
-  navLinks.forEach((link) => {
-    link.addEventListener("click", (event) => {
-      event.preventDefault();
-      const targetId = link.getAttribute("href").substring(1);
-      const targetEl = document.getElementById(targetId);
-      if (!targetEl) return;
-
-      const navHeight = nav.offsetHeight || 0;
-      const offset = 16; // small spacing
-      const targetPosition =
-        targetEl.getBoundingClientRect().top + window.scrollY - navHeight - offset;
-
-      window.scrollTo({
-        top: targetPosition,
-        behavior: "smooth"
-      });
-
-      // Close mobile menu after selection
-      if (navContainer.classList.contains("open")) {
-        navContainer.classList.remove("open");
-        if (menuToggle) {
-          menuToggle.setAttribute("aria-expanded", "false");
-        }
-      }
-    });
-  });
-
-  // Highlight active section in nav using IntersectionObserver
-//   if ("IntersectionObserver" in window) {
-//     const observer = new IntersectionObserver(
-//       (entries) => {
-//         entries.forEach((entry) => {
-//           if (!entry.isIntersecting) return;
-//           const id = entry.target.id;
-//           navLinks.forEach((link) => {
-//             const isActive = link.getAttribute("href").substring(1) === id;
-//             link.classList.toggle("active", isActive);
-//           });
-//         });
-//       },
-//       {
-//         root: null,
-//         threshold: 0.25,
-//         rootMargin: "0px 0px -55% 0px"
-//       }
-//     );
-
-//     sections.forEach((section) => observer.observe(section));
-//   }
-
-  // Mobile menu toggle
-  if (menuToggle) {
-    menuToggle.addEventListener("click", () => {
-      const isOpen = navContainer.classList.toggle("open");
-      menuToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
-    });
+nav.addEventListener("click", closeMenu);
+document.addEventListener("click", event => {
+  if (!event.target.closest("header")) closeMenu();
+});
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
+    closeMenu();
+    menu.focus();
   }
 });
+
+// Keep the biography and news archive readable even without JavaScript.
+for (const button of document.querySelectorAll("[data-expanded-label]")) {
+  const panel = document.getElementById(button.getAttribute("aria-controls"));
+  const collapsedLabel = button.textContent;
+  panel.hidden = true;
+  button.hidden = false;
+  button.addEventListener("click", () => {
+    panel.hidden = !panel.hidden;
+    button.setAttribute("aria-expanded", String(!panel.hidden));
+    button.textContent = panel.hidden ? collapsedLabel : button.dataset.expandedLabel;
+    highlightSection();
+  });
+}
+
+function highlightSection() {
+  const tops = sections.map(section => section.getBoundingClientRect().top);
+  const threshold = menu.parentElement.offsetHeight + 30;
+  const target = links.findIndex(link => link.hash === location.hash);
+  let current = tops.findLastIndex(top => top <= threshold);
+
+  // About and News share a row on desktop. The last sections can also
+  // share a scroll position when there isn't enough space below them.
+  if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 1) {
+    current = target >= current ? target : links.length - 1;
+  } else if (current === 1 && tops[0] === tops[1] && target !== 1) {
+    current = 0;
+  }
+
+  links.forEach((link, index) => {
+    if (index === current) link.setAttribute("aria-current", "location");
+    else link.removeAttribute("aria-current");
+  });
+}
+
+window.addEventListener("scroll", highlightSection, { passive: true });
+window.addEventListener("resize", highlightSection);
+window.addEventListener("hashchange", highlightSection);
+window.addEventListener("load", highlightSection);
+highlightSection();

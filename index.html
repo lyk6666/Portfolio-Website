@@ -2,29 +2,25 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>Li Yikai</title>
+  <title>Li Yikai · Computer Science, NTU</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <link rel="stylesheet" href="styles.css" />
   <link rel="icon" type="image/png" href="assets/tabIcon.png" />
 </head>
-<body>
-  <!-- Top Navigation -->
-  <header class="top-nav">
-    <div class="nav-inner">
-      <div class="brand">
-        <span class="brand-name">Li Yikai</span>
-        <span class="brand-role">Year 4 Computer Science Undergraduate</span>
-      </div>
-
-      <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
-        ☰
+<body id="top">
+  <header>
+    <div class="wrap bar">
+      <h1><a href="#top">Li Yikai</a></h1>
+      <button id="menu" aria-label="Toggle navigation" aria-controls="nav" aria-expanded="false">
+        <svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+          <path d="M2 6h20M2 12h20M2 18h20"/>
+        </svg>
       </button>
-
-      <nav class="nav-links" aria-label="Main navigation">
+      <nav id="nav" aria-label="Main navigation">
         <a href="#about">About</a>
         <a href="#news">News</a>
-        <a href="#education">Education</a>
         <a href="#publications">Publications</a>
+        <a href="#education">Education</a>
         <a href="#internship">Internship &amp; Programs</a>
         <a href="#projects">Projects</a>
         <a href="#experience">Experience</a>
@@ -33,64 +29,24 @@
     </div>
   </header>
 
-  <!-- Main Layout -->
-  <div class="page-wrapper">
-    <!-- Left Sidebar -->
-    <aside class="sidebar">
-      <div class="profile">
-        <!-- Replace with your own photo -->
-        <div class="profile-photo">
-          <img src="assets/yikai.jpg" alt="Yikai" />
+  <main>
+    <div class="wrap opening">
+      <section id="about">
+        <h2>About</h2>
+        <div class="profile">
+          <img class="portrait" src="assets/yikai.jpg" width="110" height="140" alt="Portrait of Li Yikai">
+          <p>Year 4 Computer Science undergraduate at <a href="https://www.ntu.edu.sg/">Nanyang Technological University</a>.</p>
+          <p>I study how people query and explore complex data, bringing together database systems, AI, human–computer interaction, and visualization.</p>
+          <div class="actions">
+            <a href="mailto:liyi0084@e.ntu.edu.sg">Email</a>
+            <a href="https://github.com/lyk6666" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/yikai-li-91776634b/" target="_blank" rel="noopener">LinkedIn</a>
+            <button aria-controls="biography" aria-expanded="false" data-expanded-label="Short bio" hidden>Full bio</button>
+          </div>
         </div>
-        <h1 class="profile-name">Li Yikai</h1>
-        <p class="profile-title">Nanyang Technological University, Computer Science</p>
-        <p class="profile-summary">
-          Success is not final, failure is not fatal.
-        </p>
-      </div>
+      </section>
 
-      <ul class="contact-list">
-        <!-- PHONE -->
-        <li class="contact-text">
-          <img class="contact-text-icon" src="assets/phone-call.png" alt="Phone">
-          +65 8743 1166
-        </li>
-
-        <!-- LOCATION -->
-        <li class="contact-text">
-          <img class="contact-text-icon" src="assets/location.png" alt="Location">
-          Singapore
-        </li>
-
-        <div class="contact-icons-row">
-          <li class="contact-icon">
-            <a href="mailto:liyi0084@e.ntu.edu.sg">
-              <img src="assets/email.png" alt="Email">
-            </a>
-          </li>
-
-          <li class="contact-icon">
-            <a href="https://github.com/lyk6666" target="_blank">
-              <img src="assets/github.png" alt="GitHub">
-            </a>
-          </li>
-
-          <li class="contact-icon">
-            <a href="https://www.linkedin.com/in/yikai-li-91776634b/" target="_blank">
-              <img src="assets/linkedin.png" alt="LinkedIn">
-            </a>
-          </li>
-        </div>
-
-      </ul>
-
-    </aside>
-
-    <!-- Right Content -->
-    <main class="content">
-      <!-- About Me -->
-      <section id="about" class="section">
-        <h2>About Me</h2>
+      <div id="biography">
         <p>
           I am a Year 4 Computer Science undergraduate in the College of Computing and Data Science at <a href="https://www.ntu.edu.sg/" target="_blank">Nanyang Technological University</a>. I currently hold a CGPA of 4.78/5.00 and am on track for Highest Distinction. I also achieved a Graduate Record Examination score of 324/340, including 168 in Quantitative Reasoning.
         </p>
@@ -98,125 +54,106 @@
           My research experience spans visual analytics, human&ndash;AI collaboration, intelligent data systems, and database technologies. Through NTU's URECA programme under the supervision of <a href="https://yong-wang.org/index.html" target="_blank">Prof. Yong Wang</a>, I contributed to DFCollection for scalable hierarchical data-fact exploration, FOX for visual exploration of data-fact outliers, and EvoMaestro for interpretable and steerable LLM-driven program evolution. These projects have led to publications accepted by Visual Informatics, IEEE VIS 2026, and ACM UIST 2026, respectively.
         </p>
         <p>
-          I am currently conducting collaborative research through Fudan University's Xiyuan Project under the supervision of <a href="https://yong-wang.org/index.html" target="_blank">Prof. Yong Wang</a> and <a href="https://fintech.fudan.edu.cn/info/1023/1407.htm" target="_blank">Prof. Ye Guangnan</a>. My work includes FactorTriad, reinforcement-learning-based alpha factor generation, and UniStock, a unified framework for stock selection based on spatio-temporal dynamic modeling. Following my eight-week Summer Research Program at HKUST under the supervision of <a href="https://home.cse.ust.hk/~raywong/" target="_blank">Prof. Raymond Chi-Wing Wong</a>, I continue collaborating on natural-language querying over NoSQL databases, including schema compression, benchmark design, and query evaluation. From January to April 2027, I will also serve as a part-time Research Intern at A*STAR ARTC, focusing on image-data management, LLM-assisted querying, and research analytics.
+          I am currently conducting collaborative research through Fudan University's Xiyuan Project under the supervision of <a href="https://yong-wang.org/index.html" target="_blank">Prof. Yong Wang</a> and <a href="https://fintech.fudan.edu.cn/info/1023/1407.htm" target="_blank">Prof. Ye Guangnan</a>. My work includes FactorTriad, reinforcement-learning-based alpha factor generation, and UniStock, a unified framework for stock selection based on spatio-temporal dynamic modeling. Following my eight-week Summer Research Program at HKUST under the supervision of <a href="https://home.cse.ust.hk/~raywong/" target="_blank">Prof. Raymond Chi-Wing Wong</a>, I continue collaborating on natural-language querying over NoSQL databases, including schema compression, benchmark design, and query evaluation. From January to April 2027, I will also serve as a part-time Research Assistant at A*STAR ARTC, focusing on image-data management, LLM-assisted querying, and research analytics.
         </p>
         <p>
           Beyond my academic research, I led a four-person team to the semifinals of the SimplifyNext Agentic AI Hackathon, where we developed GradRoute Agent, a grounded agentic system for course-registration cases. My professional internship at Centricore gave me hands-on experience developing and maintaining production-level full-stack enterprise systems. I am particularly interested in pursuing PhD research in database systems and interdisciplinary directions at the intersections of databases, artificial intelligence, human-computer interaction, and visualization. I welcome opportunities to connect with prospective supervisors and research collaborators.
         </p>
-      </section>
+      </div>
 
-      <!-- News -->
-      <section id="news" class="section">
-        <h2>News</h2>
+      <section id="news">
+        <div class="section-head">
+          <h2>News</h2>
+          <button aria-controls="archive" aria-expanded="false" data-expanded-label="Less news" hidden>All news</button>
+        </div>
         <ul class="timeline">
-          <div class="timeline-inner">
-            <li>
-              <span class="timeline-date">28 Oct 2026</span>
-              <p>Our paper DFCollection was accepted by Visual Informatics for publication in 2027!</p>
-            </li>
-            <li>
-              <span class="timeline-date">&nbsp;9 Sep 2026</span>
-              <p>Led our four-person team to the semifinals of the SimplifyNext Agentic AI Hackathon with GradRoute Agent!</p>
-            </li>
-            <li>
-              <span class="timeline-date">&nbsp;9 Aug 2026</span>
-              <p>Our paper EvoMaestro received final acceptance at ACM UIST 2026!</p>
-            </li>
-            <li>
-              <span class="timeline-date">&nbsp;7 Aug 2026</span>
-              <p>Completed the eight-week HKUST Summer Research Program under Prof. Raymond Chi-Wing Wong!</p>
-            </li>
-            <li>
-              <span class="timeline-date">16 Jul 2026</span>
-              <p>Our paper FOX received final acceptance at IEEE VIS 2026!</p>
-            </li>
-            <li>
-              <span class="timeline-date">11 Jun 2026</span>
-              <p>Arrived in Hong Kong to begin the eight-week HKUST Summer Research Program!</p>
-            </li>
-            <li>
-              <span class="timeline-date">&nbsp;7 May 2026</span>
-              <p>End the Year 3 Semester 2!</p>
-            </li>
-            <li>
-              <span class="timeline-date">&nbsp;1 Apr 2026</span>
-              <p>Submitted the EvoMaestro to UIST and FOX to VIS!</p>
-            </li>
-            <li>
-              <span class="timeline-date">31 Mar 2026</span>
-              <p>Receive the offer of NUS IRIS program!</p>
-            </li>
-            <li>
-              <span class="timeline-date">11 Mar 2026</span>
-              <p>Received an offer for the HKUST Summer Research Program under Prof. Raymond Chi-Wing Wong!</p>
-            </li>
-            <li>
-              <span class="timeline-date">&nbsp;5 Dec 2025</span>
-              <p>Completed the Professional Internship as Software Engineer at Centricore!</p>
-            </li>
-            <li>
-              <span class="timeline-date">&nbsp;9 Nov 2025</span>
-              <p>Completed research on data visualization and development of the DFCollection system!</p>
-            </li>
-            <li>
-              <span class="timeline-date">&nbsp;8 Aug 2025</span>
-              <p>Started my second URECA project, focusing on machine learning and genetic algorithms!</p>
-            </li>
-            <li>
-              <span class="timeline-date">21 July 2025</span>
-              <p>Commenced my Professional Internship at Centricore!</p>
-            </li>
-            <li>
-              <span class="timeline-date">15 June 2025</span>
-              <p>Started the Summer Program at the University of Tokyo!</p>
-            </li>
-
-          </div>
+          <li>
+            <time datetime="2026-12-28">28 Dec 2026</time>
+            <p>A*STAR ARTC confirmed my Research Assistant internship for <span class="period">Jan–Apr 2027</span>.</p>
+          </li>
+          <li>
+            <time datetime="2026-11-13">13 Nov 2026</time>
+            <p>I presented our paper <a href="https://direct.ieeevis.org/year/2026/program/content/fafcd6ce-cad5-4932-8004-e974e8bf7d7f/" target="_blank" rel="noopener">FOX</a> at IEEE VIS 2026 in Boston, USA.</p>
+          </li>
+          <li>
+            <time datetime="2026-10-28">28 Oct 2026</time>
+            <p>Visual Informatics accepted DFCollection for publication in 2027.</p>
+          </li>
+        </ul>
+        <ul class="timeline" id="archive">
+          <li>
+            <time datetime="2026-09-09">9 Sep 2026</time>
+            <p>Led the GradRoute Agent team to the SimplifyNext Agentic AI Hackathon semifinals.</p>
+          </li>
+          <li>
+            <time datetime="2026-08-09">9 Aug 2026</time>
+            <p>Our paper EvoMaestro was accepted at ACM UIST 2026.</p>
+          </li>
+          <li>
+            <time datetime="2026-08-07">7 Aug 2026</time>
+            <p>Completed the eight-week HKUST Summer Research Program under Prof. Raymond Chi-Wing Wong.</p>
+          </li>
+          <li>
+            <time datetime="2026-07-16">16 Jul 2026</time>
+            <p>Our paper FOX received final acceptance at IEEE VIS 2026.</p>
+          </li>
+          <li>
+            <time datetime="2026-06-11">11 Jun 2026</time>
+            <p>Arrived in Hong Kong to begin the eight-week HKUST Summer Research Program.</p>
+          </li>
+          <li>
+            <time datetime="2026-05-07">7 May 2026</time>
+            <p>End the Year 3 Semester 2.</p>
+          </li>
+          <li>
+            <time datetime="2026-04-01">1 Apr 2026</time>
+            <p>Submitted the EvoMaestro to UIST and FOX to VIS.</p>
+          </li>
+          <li>
+            <time datetime="2026-03-31">31 Mar 2026</time>
+            <p>Receive the offer of NUS IRIS program.</p>
+          </li>
+          <li>
+            <time datetime="2026-03-11">11 Mar 2026</time>
+            <p>Received an offer for the HKUST Summer Research Program under Prof. Raymond Chi-Wing Wong.</p>
+          </li>
+          <li>
+            <time datetime="2025-12-05">5 Dec 2025</time>
+            <p>Completed the Professional Internship as Software Engineer at Centricore.</p>
+          </li>
+          <li>
+            <time datetime="2025-11-09">9 Nov 2025</time>
+            <p>Completed research on data visualization and development of the DFCollection system.</p>
+          </li>
+          <li>
+            <time datetime="2025-08-08">8 Aug 2025</time>
+            <p>Started my second URECA project, focusing on machine learning and genetic algorithms.</p>
+          </li>
+          <li>
+            <time datetime="2025-07-21">21 July 2025</time>
+            <p>Commenced my Professional Internship at Centricore.</p>
+          </li>
+          <li>
+            <time datetime="2025-06-15">15 June 2025</time>
+            <p>Started the Summer Program at the University of Tokyo.</p>
+          </li>
         </ul>
       </section>
+    </div>
 
-      <!-- Education -->
-      <section id="education" class="section">
-      <h2>Education</h2>
-      <div class="item edu-item">
-        <div class="edu-text">
-        <h3>Nanyang Technological University</h3>
-        <p class="item-meta"> Aug 2023 – May 2027</p>
-        <p>
-          Majoring in Computer Science at CCDS with a current CGPA of 4.78 (Y1S1–Y3S2), on track for Highest Distinction.
-        </p>
-        </div>
-        <div class="edu-media-slot">
-          <img class="edu-img" src="assets/NTU.webp" alt="Nanyang Technological University logo" />
-        </div>
-      </div>
-      <div class="item edu-item">
-        <div class="edu-text">
-        <h3>Graduate Record Examination</h3>
-        <p class="item-meta">21 June 2024</p>
-        <p>
-          Achieved a total score of 324/340, with 156 in Verbal Reasoning, 168 in Quantitative Reasoning, and 3.5 in Analytical Writing.
-        </p>
-        </div>
-        <div class="edu-media-slot">
-          <img class="edu-img gre-score-img" src="assets/GREScore.png" alt="Graduate Record Examination scores: Verbal Reasoning 156, Quantitative Reasoning 168, and Analytical Writing 3.5" />
-        </div>
-      </div>
-      </section>
-
-
+    <div class="wrap content">
       <!-- Publications -->
       <section id="publications" class="section">
         <h2>Publications</h2>
         <ol class="pub-list">
           <li class="pub-item">
             <div class="pub-img">
-              <img src="assets/FOX.png" alt="Paper 1 image">
+              <img src="assets/FOX.png" alt="FOX visual analytics interface">
             </div>
             <div class="pub-content">
               <h3 class="pub-title">FOX: Visual Exploration of Data Fact Outliers</h3>
               <p class="pub-authors"><strong>Yikai Li</strong>, Yong Wang</p>
-              <p class="pub-conf">Accepted, <strong>IEEE VIS 2026 (CORE A)</strong></p>
+              <p class="pub-conf"><strong>IEEE VIS 2026 (CORE A)</strong> Presented 13 Nov 2026 in Boston, USA</p>
               <div class="pub-links">
                 <a href="https://lyk6666.github.io/FOX-project-page/" target="_blank">Project</a>
                 <a href="https://arxiv.org/abs/2608.08671" target="_blank">arXiv</a>
@@ -227,12 +164,12 @@
 
           <li class="pub-item">
             <div class="pub-img">
-              <img src="assets/DFCollection.png" alt="Paper 1 image">
+              <img src="assets/DFCollection.png" alt="DFCollection interface for exploring data facts">
             </div>
             <div class="pub-content">
               <h3 class="pub-title">DFCollection: Scalable and Hierarchical Visual Exploration of Data Facts</h3>
               <p class="pub-authors"><strong>Yikai Li</strong>, Xiaolin Wen, Qiaomu Shen, Yong Wang</p>
-              <p class="pub-conf">Accepted, <strong>Visual Informatics 2027 (JCR Q1)</strong></p>
+              <p class="pub-conf"><strong>Visual Informatics 2027 (JCR Q1)</strong> Accepted</p>
               <div class="pub-links">
                 <a href="https://doi.org/10.1016/j.visinf.2026.100376" target="_blank">Publication</a>
                 <!-- <a href="#" target="_blank">PDF</a>
@@ -244,12 +181,12 @@
 
           <li class="pub-item">
             <div class="pub-img">
-              <img src="assets/EvoMaestro.png" alt="Paper 1 image">
+              <img src="assets/EvoMaestro.png" alt="EvoMaestro program evolution interface">
             </div>
             <div class="pub-content">
               <h3 class="pub-title">EvoMaestro: Toward Interpretable and Steerable LLM-Driven Program Evolution</h3>
               <p class="pub-authors">Feng Liang, Sizhe Cheng, <strong>Yikai Li</strong>, Ruijie He, Xiaolin Wen, Yong Wang</p>
-              <p class="pub-conf">Accepted, <strong>ACM UIST 2026 (CORE A)</strong></p>
+              <p class="pub-conf"><strong>ACM UIST 2026 (CORE A)</strong> Accepted</p>
               <div class="pub-links">
                 <a href="https://evomaestro.reify.ing/" target="_blank">Project Website</a>
                 <a href="https://arxiv.org/abs/2610.03721" target="_blank">arXiv</a>
@@ -257,12 +194,9 @@
               </div>
             </div>
           </li>
-
-
-
         </ol>
 
-        <h3 class="pub-subsection-title">Manuscript in Progress</h3>
+        <h3 class="pub-subsection-title">Manuscripts in progress</h3>
         <ol class="pub-list manuscript-list">
           <li class="pub-item">
             <div class="pub-img">
@@ -271,7 +205,7 @@
             <div class="pub-content">
               <h3 class="pub-title">FactorTriad: Visual Exploration and Refinement of Alpha Factor Pools through Coordinated Views</h3>
               <p class="pub-authors"><strong>Yikai Li</strong>, Ziyang Liu, Yingchaojie Feng, Junyang Li, Zhikang Wu, SiYang Chen, Guangnan Ye, Yong Wang</p>
-              <p class="pub-conf">Submitted, <strong>EuroVis 2027</strong></p>
+              <p class="pub-conf"><strong>EuroVis 2027</strong> Submitted</p>
             </div>
           </li>
           <li class="pub-item">
@@ -281,7 +215,7 @@
             <div class="pub-content">
               <h3 class="pub-title">UniStock: A Unified Framework for Stock Selection Based on Spatio-Temporal Dynamic Modeling</h3>
               <p class="pub-authors">Ziyang Liu, Yanning Su, Renfei Yan, <strong>Yikai Li</strong>, Yong Wang, Shiwei Lin, Guangnan Ye</p>
-              <p class="pub-conf">Submitted, <strong>DASFAA 2027</strong></p>
+              <p class="pub-conf"><strong>DASFAA 2027</strong> Submitted</p>
             </div>
           </li>
         </ol>
@@ -318,12 +252,41 @@
         </ol>
       </section> -->
 
+      <!-- Education -->
+      <section id="education" class="section">
+      <h2>Education</h2>
+      <div class="item edu-item">
+        <div class="edu-text">
+        <h3>Nanyang Technological University</h3>
+        <p class="item-meta"> Aug 2023 – May 2027</p>
+        <p>
+          Majoring in Computer Science at CCDS with a current CGPA of 4.78 (Y1S1–Y3S2), on track for Highest Distinction.
+        </p>
+        </div>
+        <div class="edu-media-slot">
+          <img class="edu-img" src="assets/NTU.webp" alt="Nanyang Technological University logo" />
+        </div>
+      </div>
+      <div class="item edu-item">
+        <div class="edu-text">
+        <h3>Graduate Record Examination</h3>
+        <p class="item-meta">21 June 2024</p>
+        <p>
+          Achieved a total score of 324/340, with 156 in Verbal Reasoning, 168 in Quantitative Reasoning, and 3.5 in Analytical Writing.
+        </p>
+        </div>
+        <div class="edu-media-slot">
+          <img class="edu-img gre-score-img" src="assets/GREScore.png" alt="Graduate Record Examination scores: Verbal Reasoning 156, Quantitative Reasoning 168, and Analytical Writing 3.5" />
+        </div>
+      </div>
+      </section>
+
       <!-- Internship -->
       <section id="internship" class="section">
         <h2>Internship &amp; Programs</h2>
         <div class="item intern-item">
           <div class="intern-content">
-            <h3>A*STAR Advanced Remanufacturing and Technology Centre (ARTC) &mdash; Research Intern (Part-time)</h3>
+            <h3>A*STAR Advanced Remanufacturing and Technology Centre (ARTC) &mdash; Research Assistant (Part-time)</h3>
             <p class="item-meta">Jan 2027 &ndash; Apr 2027</p>
             <ul>
               <li>The internship will focus on image data management and processing pipelines under the supervision of Dr. Zhang Yuzhe.</li>
@@ -601,12 +564,14 @@ Managed patients, doctors, appointments, and prescriptions while applying SOLID 
           <p>Microsoft Azure, AWS SES, VS Code, Visual Paradigm, and Microsoft Office</p>
         </div>
       </section>
-    </main>
-  </div>
+    </div>
+  </main>
 
-  <!-- <footer class="footer">
-    <p>© <span id="year"></span> Your Name. All rights reserved.</p>
-  </footer> -->
+  <footer class="wrap">
+    <span>Singapore</span>
+    <a href="tel:+6587431166">+65 8743 1166</a>
+    <a href="#top">Back to top ↑</a>
+  </footer>
 
   <script src="script.js"></script>
 </body>
